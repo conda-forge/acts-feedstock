@@ -125,12 +125,20 @@ outputs:
             - test-plugin-root/
         requirements:
           run:
-            - ${{ compiler('cxx') }}
+            # On macOS, root_base requires the libcxx-devel of the LLVM it
+            # was built with (for cling). This can be older than the default
+            # compiler, and there may be no cxx-compiler build for that LLVM
+            # version, so let the solver pick a matching clangxx.
+            - if: osx
+              then: clangxx_${{ target_platform }}
+              else: ${{ compiler('cxx') }}
             - cmake
             - make
             - libboost-devel
             - eigen
         script:
+          - if: osx
+            then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
           - cmake -S test-plugin-root -B test-build
           - cmake --build test-build
           - ./test-build/acts_plugin_root_test
