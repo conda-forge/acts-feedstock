@@ -10,7 +10,7 @@ source:
   sha256: f13781c4f8420eecf498952ea101100d23fed34fb0f5ad96a4f15c9475b0139b
 
 build:
-  number: 2
+  number: 3
   skip:
     - win
     # ACTS needs C++23, so only build against the C++23 builds of ROOT
@@ -28,7 +28,7 @@ outputs:
         - if: osx
           then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
         # ACTS_USE_SYSTEM_LIBS is to avoid ACTS installing with uv
-        - cmake ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DACTS_USE_SYSTEM_LIBS=ON -DACTS_BUILD_PLUGIN_ROOT=ON -S . -B build
+        - cmake ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DACTS_USE_SYSTEM_LIBS=ON -DACTS_BUILD_PLUGIN_ROOT=ON -DACTS_BUILD_PLUGIN_GEOMODEL=ON -S . -B build
         - cmake -LH build
         - cmake --build build --parallel=${CPU_COUNT}
         - cmake --install build
@@ -52,23 +52,27 @@ outputs:
         - eigen
         - root_base
         - root_cxx_standard
+        - geomodel-core
 
   - package:
       name: acts-core
     inherit: acts-build
     build:
       files:
-        # Keep in sync with the files of acts-plugin-root
+        # Keep in sync with the files of the plugin outputs
         exclude:
           - lib/libActsPluginRoot*
           - include/ActsPlugins/Root/**
           - lib/cmake/Acts/ActsPluginRoot*.cmake
-      # Fail if the core library links ROOT (or anything else that isn't a
-      # run dependency)
+          - lib/libActsPluginGeoModel*
+          - include/ActsPlugins/GeoModel/**
+          - lib/cmake/Acts/ActsPluginGeoModel*.cmake
+      # Fail if the core library links ROOT or GeoModel (or anything else
+      # that isn't a run dependency)
       dynamic_linking:
         overlinking_behavior: error
-    # The core library doesn't use ROOT. It is built once per ROOT variant
-    # together with the plugins, which pin it exactly.
+    # The core library uses neither ROOT nor GeoModel. It is built once per
+    # ROOT variant together with the plugins, which pin it exactly.
     requirements:
       # Repeat the toolchain so the linking checks can attribute the system
       # and compiler runtime libraries
@@ -79,6 +83,7 @@ outputs:
         from_package:
           - root_base
           - root_cxx_standard
+          - geomodel-core
 
     tests:
       - package_contents:
@@ -157,6 +162,56 @@ outputs:
           - cmake -S test-plugin-root -B test-build
           - cmake --build test-build
           - ./test-build/acts_plugin_root_test
+
+  - package:
+      name: acts-plugin-geomodel
+    inherit: acts-build
+    build:
+      # Keep in sync with the files excluded from acts-core
+      files:
+        - lib/libActsPluginGeoModel*
+        - include/ActsPlugins/GeoModel/**
+        - lib/cmake/Acts/ActsPluginGeoModel*.cmake
+      dynamic_linking:
+        overlinking_behavior: error
+    requirements:
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+      host:
+        - ${{ pin_subpackage('acts-core', exact=True) }}
+        - geomodel-core
+      run:
+        - ${{ pin_subpackage('acts-core', exact=True) }}
+
+    tests:
+      - package_contents:
+          files:
+            - lib/cmake/Acts/ActsPluginGeoModelTargets.cmake
+            - lib/cmake/Acts/ActsPluginGeoModelDependencies.cmake
+          include:
+            - ActsPlugins/GeoModel/GeoModelReader.hpp
+            - ActsPlugins/GeoModel/GeoModelDetectorObjectFactory.hpp
+          lib:
+            - ActsPluginGeoModel
+      - files:
+          recipe:
+            - test-plugin-geomodel/
+        requirements:
+          run:
+            - ${{ compiler('cxx') }}
+            - cmake
+            - make
+            - libboost-devel
+            - eigen
+            # GeoModelCore's CMake config looks for Eigen3 through this
+            - eigen-abi-devel
+        script:
+          - if: osx
+            then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+          - cmake -S test-plugin-geomodel -B test-build
+          - cmake --build test-build
+          - ./test-build/acts_plugin_geomodel_test
 
 about:
   homepage: https://acts.readthedocs.io/
