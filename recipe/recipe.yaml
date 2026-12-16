@@ -63,9 +63,18 @@ outputs:
           - lib/libActsPluginRoot*
           - include/ActsPlugins/Root/**
           - lib/cmake/Acts/ActsPluginRoot*.cmake
+      # Fail if the core library links ROOT (or anything else that isn't a
+      # run dependency)
+      dynamic_linking:
+        overlinking_behavior: error
     # The core library doesn't use ROOT. It is built once per ROOT variant
     # together with the plugins, which pin it exactly.
     requirements:
+      # Repeat the toolchain so the linking checks can attribute the system
+      # and compiler runtime libraries
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
       ignore_run_exports:
         from_package:
           - root_base
@@ -103,8 +112,14 @@ outputs:
         - lib/libActsPluginRoot*
         - include/ActsPlugins/Root/**
         - lib/cmake/Acts/ActsPluginRoot*.cmake
+      dynamic_linking:
+        overlinking_behavior: error
     requirements:
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
       host:
+        - ${{ pin_subpackage('acts-core', exact=True) }}
         - root_base
         - root_cxx_standard
       run:
