@@ -1,9 +1,8 @@
 context:
-  name: acts
   version: "48.5.0"
 
 recipe:
-  name: ${{ name }}-suite
+  name: acts-suite
   version: ${{ version }}
 
 source:
@@ -16,7 +15,7 @@ build:
 
 outputs:
   - package:
-      name: ${{ name|lower }}-core
+      name: acts-core
 
     build:
       script:
