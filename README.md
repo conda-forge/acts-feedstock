@@ -234,5 +234,6 @@ Feedstock Maintainers
 =====================
 
 * [@matthewfeickert](https://github.com/matthewfeickert/)
+* [@olantwin](https://github.com/olantwin/)
 * [@paulgessinger](https://github.com/paulgessinger/)
 
