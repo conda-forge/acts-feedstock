@@ -19,7 +19,7 @@ macos_machine:
 numpy:
 - '2'
 root_base:
-- 6.40.4
+- 6.40.6
 root_cxx_standard:
 - '23'
 target_platform:

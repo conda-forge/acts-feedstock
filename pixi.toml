@@ -47,15 +47,24 @@ description = "Debug acts-feedstock with variant linux_64_root_base6.38.6root_cx
 [feature.build.tasks."inspect-linux_64_root_base6.38.6root_cxx_standard23"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_root_base6.38.6root_cxx_standard23.yaml"
 description = "List contents of acts-feedstock packages built for variant linux_64_root_base6.38.6root_cxx_standard23"
-[feature.build.tasks."build-linux_64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_root_base6.40.4root_cxx_standard23.yaml --target-platform linux-64"
-description = "Build acts-feedstock with variant linux_64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_root_base6.40.4root_cxx_standard23.yaml --target-platform linux-64"
-description = "Debug acts-feedstock with variant linux_64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_root_base6.40.4root_cxx_standard23"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_root_base6.40.4root_cxx_standard23.yaml"
-description = "List contents of acts-feedstock packages built for variant linux_64_root_base6.40.4root_cxx_standard23"
+[feature.build.tasks."build-linux_64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_root_base6.40.6root_cxx_standard23.yaml --target-platform linux-64"
+description = "Build acts-feedstock with variant linux_64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-linux_64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_root_base6.40.6root_cxx_standard23.yaml --target-platform linux-64"
+description = "Debug acts-feedstock with variant linux_64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_64_root_base6.40.6root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_root_base6.40.6root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant linux_64_root_base6.40.6root_cxx_standard23"
+[feature.build.tasks."build-linux_64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_root_base6.42.2root_cxx_standard23.yaml --target-platform linux-64"
+description = "Build acts-feedstock with variant linux_64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-linux_64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_root_base6.42.2root_cxx_standard23.yaml --target-platform linux-64"
+description = "Debug acts-feedstock with variant linux_64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_64_root_base6.42.2root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_root_base6.42.2root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant linux_64_root_base6.42.2root_cxx_standard23"
 [feature.build.tasks."build-linux_aarch64_root_base6.38.6root_cxx_standard23"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_root_base6.38.6root_cxx_standard23.yaml --target-platform linux-aarch64"
 description = "Build acts-feedstock with variant linux_aarch64_root_base6.38.6root_cxx_standard23 directly (without setup scripts)"
@@ -65,15 +74,24 @@ description = "Debug acts-feedstock with variant linux_aarch64_root_base6.38.6ro
 [feature.build.tasks."inspect-linux_aarch64_root_base6.38.6root_cxx_standard23"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_root_base6.38.6root_cxx_standard23.yaml"
 description = "List contents of acts-feedstock packages built for variant linux_aarch64_root_base6.38.6root_cxx_standard23"
-[feature.build.tasks."build-linux_aarch64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_root_base6.40.4root_cxx_standard23.yaml --target-platform linux-aarch64"
-description = "Build acts-feedstock with variant linux_aarch64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."debug-linux_aarch64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_aarch64_root_base6.40.4root_cxx_standard23.yaml --target-platform linux-aarch64"
-description = "Debug acts-feedstock with variant linux_aarch64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_aarch64_root_base6.40.4root_cxx_standard23"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_root_base6.40.4root_cxx_standard23.yaml"
-description = "List contents of acts-feedstock packages built for variant linux_aarch64_root_base6.40.4root_cxx_standard23"
+[feature.build.tasks."build-linux_aarch64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_root_base6.40.6root_cxx_standard23.yaml --target-platform linux-aarch64"
+description = "Build acts-feedstock with variant linux_aarch64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-linux_aarch64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_aarch64_root_base6.40.6root_cxx_standard23.yaml --target-platform linux-aarch64"
+description = "Debug acts-feedstock with variant linux_aarch64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_aarch64_root_base6.40.6root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_root_base6.40.6root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant linux_aarch64_root_base6.40.6root_cxx_standard23"
+[feature.build.tasks."build-linux_aarch64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_root_base6.42.2root_cxx_standard23.yaml --target-platform linux-aarch64"
+description = "Build acts-feedstock with variant linux_aarch64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-linux_aarch64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_aarch64_root_base6.42.2root_cxx_standard23.yaml --target-platform linux-aarch64"
+description = "Debug acts-feedstock with variant linux_aarch64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_aarch64_root_base6.42.2root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_root_base6.42.2root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant linux_aarch64_root_base6.42.2root_cxx_standard23"
 [feature.build.tasks."build-osx_64_root_base6.38.6root_cxx_standard23"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_root_base6.38.6root_cxx_standard23.yaml --target-platform osx-64"
 description = "Build acts-feedstock with variant osx_64_root_base6.38.6root_cxx_standard23 directly (without setup scripts)"
@@ -83,15 +101,24 @@ description = "Debug acts-feedstock with variant osx_64_root_base6.38.6root_cxx_
 [feature.build.tasks."inspect-osx_64_root_base6.38.6root_cxx_standard23"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_root_base6.38.6root_cxx_standard23.yaml"
 description = "List contents of acts-feedstock packages built for variant osx_64_root_base6.38.6root_cxx_standard23"
-[feature.build.tasks."build-osx_64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_root_base6.40.4root_cxx_standard23.yaml --target-platform osx-64"
-description = "Build acts-feedstock with variant osx_64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."debug-osx_64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_64_root_base6.40.4root_cxx_standard23.yaml --target-platform osx-64"
-description = "Debug acts-feedstock with variant osx_64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."inspect-osx_64_root_base6.40.4root_cxx_standard23"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_root_base6.40.4root_cxx_standard23.yaml"
-description = "List contents of acts-feedstock packages built for variant osx_64_root_base6.40.4root_cxx_standard23"
+[feature.build.tasks."build-osx_64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_root_base6.40.6root_cxx_standard23.yaml --target-platform osx-64"
+description = "Build acts-feedstock with variant osx_64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-osx_64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_64_root_base6.40.6root_cxx_standard23.yaml --target-platform osx-64"
+description = "Debug acts-feedstock with variant osx_64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_64_root_base6.40.6root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_root_base6.40.6root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant osx_64_root_base6.40.6root_cxx_standard23"
+[feature.build.tasks."build-osx_64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_64_root_base6.42.2root_cxx_standard23.yaml --target-platform osx-64"
+description = "Build acts-feedstock with variant osx_64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-osx_64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_64_root_base6.42.2root_cxx_standard23.yaml --target-platform osx-64"
+description = "Debug acts-feedstock with variant osx_64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_64_root_base6.42.2root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_64_root_base6.42.2root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant osx_64_root_base6.42.2root_cxx_standard23"
 [feature.build.tasks."build-osx_arm64_root_base6.38.6root_cxx_standard23"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_root_base6.38.6root_cxx_standard23.yaml --target-platform osx-arm64"
 description = "Build acts-feedstock with variant osx_arm64_root_base6.38.6root_cxx_standard23 directly (without setup scripts)"
@@ -101,15 +128,24 @@ description = "Debug acts-feedstock with variant osx_arm64_root_base6.38.6root_c
 [feature.build.tasks."inspect-osx_arm64_root_base6.38.6root_cxx_standard23"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_root_base6.38.6root_cxx_standard23.yaml"
 description = "List contents of acts-feedstock packages built for variant osx_arm64_root_base6.38.6root_cxx_standard23"
-[feature.build.tasks."build-osx_arm64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_root_base6.40.4root_cxx_standard23.yaml --target-platform osx-arm64"
-description = "Build acts-feedstock with variant osx_arm64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."debug-osx_arm64_root_base6.40.4root_cxx_standard23"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_arm64_root_base6.40.4root_cxx_standard23.yaml --target-platform osx-arm64"
-description = "Debug acts-feedstock with variant osx_arm64_root_base6.40.4root_cxx_standard23 directly (without setup scripts)"
-[feature.build.tasks."inspect-osx_arm64_root_base6.40.4root_cxx_standard23"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_root_base6.40.4root_cxx_standard23.yaml"
-description = "List contents of acts-feedstock packages built for variant osx_arm64_root_base6.40.4root_cxx_standard23"
+[feature.build.tasks."build-osx_arm64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_root_base6.40.6root_cxx_standard23.yaml --target-platform osx-arm64"
+description = "Build acts-feedstock with variant osx_arm64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-osx_arm64_root_base6.40.6root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_arm64_root_base6.40.6root_cxx_standard23.yaml --target-platform osx-arm64"
+description = "Debug acts-feedstock with variant osx_arm64_root_base6.40.6root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_arm64_root_base6.40.6root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_root_base6.40.6root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant osx_arm64_root_base6.40.6root_cxx_standard23"
+[feature.build.tasks."build-osx_arm64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/osx_arm64_root_base6.42.2root_cxx_standard23.yaml --target-platform osx-arm64"
+description = "Build acts-feedstock with variant osx_arm64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."debug-osx_arm64_root_base6.42.2root_cxx_standard23"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/osx_arm64_root_base6.42.2root_cxx_standard23.yaml --target-platform osx-arm64"
+description = "Debug acts-feedstock with variant osx_arm64_root_base6.42.2root_cxx_standard23 directly (without setup scripts)"
+[feature.build.tasks."inspect-osx_arm64_root_base6.42.2root_cxx_standard23"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_root_base6.42.2root_cxx_standard23.yaml"
+description = "List contents of acts-feedstock packages built for variant osx_arm64_root_base6.42.2root_cxx_standard23"
 
 [environments]
 build = ["build"]
