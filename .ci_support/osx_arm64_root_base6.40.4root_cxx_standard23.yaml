@@ -11,12 +11,19 @@ channel_targets:
 cxx_compiler:
 - clangxx
 cxx_compiler_version:
-- '21'
+- '22'
 libboost_devel:
 - '1.90'
 macos_machine:
-- x86_64-apple-darwin13.4.0
+- arm64-apple-darwin20.0.0
 numpy:
 - '2'
+root_base:
+- 6.40.4
+root_cxx_standard:
+- '23'
 target_platform:
-- osx-64
+- osx-arm64
+zip_keys:
+- - root_base
+  - root_cxx_standard

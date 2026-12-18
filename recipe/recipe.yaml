@@ -1,9 +1,8 @@
 context:
-  name: acts
   version: "48.5.0"
 
 recipe:
-  name: ${{ name }}-suite
+  name: acts-suite
   version: ${{ version }}
 
 source:
@@ -11,13 +10,17 @@ source:
   sha256: f13781c4f8420eecf498952ea101100d23fed34fb0f5ad96a4f15c9475b0139b
 
 build:
-  number: 0
-  skip: win
+  number: 1
+  skip:
+    - win
+    # ACTS needs C++23, so only build against the C++23 builds of ROOT
+    - root_cxx_standard != "23"
 
 outputs:
-  - package:
-      name: ${{ name|lower }}-core
-
+  # Build ACTS once with the plugins, then split the installation into the
+  # core library and one package per plugin
+  - staging:
+      name: acts-build
     build:
       script:
         # due to https://github.com/conda-forge/z5py-feedstock/issues/24 and
@@ -25,7 +28,7 @@ outputs:
         - if: osx
           then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
         # ACTS_USE_SYSTEM_LIBS is to avoid ACTS installing with uv
-        - cmake ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DACTS_USE_SYSTEM_LIBS=ON -S . -B build
+        - cmake ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DACTS_USE_SYSTEM_LIBS=ON -DACTS_BUILD_PLUGIN_ROOT=ON -S . -B build
         - cmake -LH build
         - cmake --build build --parallel=${CPU_COUNT}
         - cmake --install build
@@ -47,6 +50,35 @@ outputs:
       host:
         - libboost-devel
         - eigen
+        - root_base
+        - root_cxx_standard
+
+  - package:
+      name: acts-core
+    inherit: acts-build
+    build:
+      files:
+        # Keep in sync with the files of acts-plugin-root
+        exclude:
+          - lib/libActsPluginRoot*
+          - include/ActsPlugins/Root/**
+          - lib/cmake/Acts/ActsPluginRoot*.cmake
+      # Fail if the core library links ROOT (or anything else that isn't a
+      # run dependency)
+      dynamic_linking:
+        overlinking_behavior: error
+    # The core library doesn't use ROOT. It is built once per ROOT variant
+    # together with the plugins, which pin it exactly.
+    requirements:
+      # Repeat the toolchain so the linking checks can attribute the system
+      # and compiler runtime libraries
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+      ignore_run_exports:
+        from_package:
+          - root_base
+          - root_cxx_standard
 
     tests:
       - package_contents:
@@ -61,6 +93,7 @@ outputs:
             - lib/cmake/Acts/Modules/FindZSTD.cmake
             - lib/cmake/Acts/Modules/Findonnxruntime.cmake
             - lib/cmake/Acts/ActsCoreTargets.cmake
+            - lib/cmake/Acts/ActsCoreDependencies.cmake
           include:
             - Acts/*
           lib:
@@ -68,6 +101,62 @@ outputs:
           bin:
             - this_acts.sh
             - this_acts_withdeps.sh
+
+  - package:
+      name: acts-plugin-root
+    inherit: acts-build
+    build:
+      string: cxx${{ root_cxx_standard }}_h${{ hash }}_${{ build_number }}
+      # Keep in sync with the files excluded from acts-core
+      files:
+        - lib/libActsPluginRoot*
+        - include/ActsPlugins/Root/**
+        - lib/cmake/Acts/ActsPluginRoot*.cmake
+      dynamic_linking:
+        overlinking_behavior: error
+    requirements:
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+      host:
+        - ${{ pin_subpackage('acts-core', exact=True) }}
+        - root_base
+        - root_cxx_standard
+      run:
+        - ${{ pin_subpackage('acts-core', exact=True) }}
+
+    tests:
+      - package_contents:
+          files:
+            - lib/cmake/Acts/ActsPluginRootTargets.cmake
+            - lib/cmake/Acts/ActsPluginRootDependencies.cmake
+          include:
+            - ActsPlugins/Root/BlueprintBuilder.hpp
+            - ActsPlugins/Root/TGeoDetectorElement.hpp
+          lib:
+            - ActsPluginRoot
+      - files:
+          recipe:
+            - test-plugin-root/
+        requirements:
+          run:
+            # On macOS, root_base requires the libcxx-devel of the LLVM it
+            # was built with (for cling). This can be older than the default
+            # compiler, and there may be no cxx-compiler build for that LLVM
+            # version, so let the solver pick a matching clangxx.
+            - if: osx
+              then: clangxx_${{ target_platform }}
+              else: ${{ compiler('cxx') }}
+            - cmake
+            - make
+            - libboost-devel
+            - eigen
+        script:
+          - if: osx
+            then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+          - cmake -S test-plugin-root -B test-build
+          - cmake --build test-build
+          - ./test-build/acts_plugin_root_test
 
 about:
   homepage: https://acts.readthedocs.io/
@@ -93,3 +182,4 @@ extra:
   recipe-maintainers:
     - matthewfeickert
     - paulgessinger
+    - olantwin
