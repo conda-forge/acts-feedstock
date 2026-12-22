@@ -183,6 +183,12 @@ outputs:
         - geomodel-core
       run:
         - ${{ pin_subpackage('acts-core', exact=True) }}
+      # The plugin doesn't use ROOT, so drop the run exports it inherits from
+      # the staging output
+      ignore_run_exports:
+        from_package:
+          - root_base
+          - root_cxx_standard
 
     tests:
       - package_contents:
