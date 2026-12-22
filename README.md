@@ -68,27 +68,6 @@ Current build status
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/acts-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_root_base6.42.2root_cxx_standard23" alt="variant">
                 </a>
               </td>
-            </tr><tr>
-              <td>osx_arm64_root_base6.38.6root_cxx_standard23</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=26725&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/acts-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_root_base6.38.6root_cxx_standard23" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_root_base6.40.6root_cxx_standard23</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=26725&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/acts-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_root_base6.40.6root_cxx_standard23" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_root_base6.42.2root_cxx_standard23</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=26725&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/acts-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_root_base6.42.2root_cxx_standard23" alt="variant">
-                </a>
-              </td>
             </tr>
           </tbody>
         </table>
@@ -103,6 +82,7 @@ Current release info
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-acts--core-green.svg)](https://anaconda.org/conda-forge/acts-core) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/acts-core.svg)](https://anaconda.org/conda-forge/acts-core) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/acts-core.svg)](https://anaconda.org/conda-forge/acts-core) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/acts-core.svg)](https://anaconda.org/conda-forge/acts-core) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-acts--plugin--geomodel-green.svg)](https://anaconda.org/conda-forge/acts-plugin-geomodel) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/acts-plugin-geomodel.svg)](https://anaconda.org/conda-forge/acts-plugin-geomodel) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/acts-plugin-geomodel.svg)](https://anaconda.org/conda-forge/acts-plugin-geomodel) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/acts-plugin-geomodel.svg)](https://anaconda.org/conda-forge/acts-plugin-geomodel) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-acts--plugin--root-green.svg)](https://anaconda.org/conda-forge/acts-plugin-root) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/acts-plugin-root.svg)](https://anaconda.org/conda-forge/acts-plugin-root) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/acts-plugin-root.svg)](https://anaconda.org/conda-forge/acts-plugin-root) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/acts-plugin-root.svg)](https://anaconda.org/conda-forge/acts-plugin-root) |
 
 Installing acts
@@ -122,7 +102,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install acts-core acts-plugin-root
+conda install acts-core acts-plugin-geomodel acts-plugin-root
 ```
 
 </details>
@@ -131,7 +111,7 @@ conda install acts-core acts-plugin-root
 <summary>With mamba</summary>
 
 ```
-mamba install acts-core acts-plugin-root
+mamba install acts-core acts-plugin-geomodel acts-plugin-root
 ```
 
 </details>
@@ -141,9 +121,9 @@ mamba install acts-core acts-plugin-root
 
 ```
 # for adding to your local project
-pixi add acts-core acts-plugin-root
+pixi add acts-core acts-plugin-geomodel acts-plugin-root
 # for installing globally
-pixi global install acts-core acts-plugin-root
+pixi global install acts-core acts-plugin-geomodel acts-plugin-root
 ```
 
 </details>
