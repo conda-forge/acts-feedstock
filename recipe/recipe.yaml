@@ -1,5 +1,5 @@
 context:
-  version: "48.5.0"
+  version: "49.1.0"
 
 recipe:
   name: acts-suite
@@ -7,10 +7,10 @@ recipe:
 
 source:
   url: https://github.com/acts-project/acts/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: f13781c4f8420eecf498952ea101100d23fed34fb0f5ad96a4f15c9475b0139b
+  sha256: 2e19c112e4afd8802188f95d938058e07b92c52c9f9ff1db2143372980083af2
 
 build:
-  number: 3
+  number: 0
   skip:
     - win
     # ACTS needs C++23, so only build against the C++23 builds of ROOT
