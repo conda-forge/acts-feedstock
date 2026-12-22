@@ -11,7 +11,7 @@ jobs:
       osx_64_root_base6.38.6root_cxx_standard23:
         CONFIG: osx_64_root_base6.38.6root_cxx_standard23
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -21,7 +21,7 @@ jobs:
       osx_64_root_base6.40.6root_cxx_standard23:
         CONFIG: osx_64_root_base6.40.6root_cxx_standard23
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -31,7 +31,7 @@ jobs:
       osx_64_root_base6.42.2root_cxx_standard23:
         CONFIG: osx_64_root_base6.42.2root_cxx_standard23
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
